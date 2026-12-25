@@ -1,0 +1,51 @@
+name: Real bKash sandbox test report
+description: Tell us how the kit behaved against the real bKash sandbox
+title: "[sandbox] "
+labels: ["sandbox-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for testing! **Never paste credentials, tokens, app keys or real customer data here.**
+  - type: dropdown
+    id: result
+    attributes:
+      label: Did a full payment work (create → pay → execute)?
+      options: ["Yes", "Partly", "No"]
+    validations:
+      required: true
+  - type: dropdown
+    id: auth
+    attributes:
+      label: Which Authorization format worked?
+      options: ["Bearer <token> (default)", "Raw token (BKASH_AUTH_SCHEME=raw)", "Both", "Neither", "Didn't check"]
+    validations:
+      required: true
+  - type: input
+    id: callback
+    attributes:
+      label: Callback URL shape (replace ids with xxx)
+      placeholder: "https://yoursite/callback?paymentId=xxx&status=success"
+  - type: checkboxes
+    id: tested
+    attributes:
+      label: What did you test?
+      options:
+        - label: Successful payment
+        - label: Cancel
+        - label: Failed verification (wrong PIN / OTP)
+        - label: Query payment
+        - label: Search transaction
+        - label: Refund
+        - label: Refund status
+        - label: MCP server with an AI agent
+  - type: textarea
+    id: differences
+    attributes:
+      label: Anything different from the docs or the simulator?
+      description: Field names, error codes, statuses, timings. Paste responses with secrets and ids removed.
+  - type: input
+    id: version
+    attributes:
+      label: Kit version or commit
+      placeholder: "0.1.0 / 40e37da"

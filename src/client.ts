@@ -104,7 +104,8 @@ export class BkashClient {
         'BkashClient: production needs an explicit baseUrl (from your bKash merchant onboarding). This kit never guesses the live URL.',
       );
     }
-    if (this.environment === "sandbox" && config.baseUrl && !config.baseUrl.includes("sandbox")) {
+    const local = config.baseUrl ? /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?\//.test(config.baseUrl) : false;
+    if (this.environment === "sandbox" && config.baseUrl && !config.baseUrl.includes("sandbox") && !local) {
       throw new TypeError('BkashClient: baseUrl looks like a live URL but environment is "sandbox". Set environment: "production" on purpose.');
     }
     this.baseUrl = (config.baseUrl ?? SANDBOX_BASE_URL).replace(/\/+$/, "");

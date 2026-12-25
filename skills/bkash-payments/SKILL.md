@@ -12,6 +12,7 @@ Most bKash tutorials, Stack Overflow answers and AI training data describe the *
 1. Find what the project already uses: search for `bka.sh`, `paymentID`, `tokenized/checkout`, `"0011"`. If you find those, it targets v1.2. Read `references/v1-to-v2-migration.md` before touching it.
 2. Ask which product the merchant has, if unclear. This skill covers **Tokenized Checkout without agreement** (one-time payments), the most common one. Agreement / Auth & Capture flows exist but are not covered here yet.
 3. If the `bkash` MCP server (from bkash-agent-kit) is connected, use `bkash_guide` and test calls against the sandbox instead of guessing.
+4. No sandbox credentials yet? Run the bundled simulator (`npx bkash-simulator`, or `npm run simulator` in the kit) and point `BKASH_BASE_URL` at it. Write tests for success, cancel, failed verification and Execute timeout against it. Confirm on the real sandbox before going live.
 
 ## The flow (server-side only)
 

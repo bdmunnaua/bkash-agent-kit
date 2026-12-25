@@ -30,7 +30,9 @@
     }
   },
   "bin": {
-    "bkash-mcp": "dist/cli.js"
+    "bkash-agent-kit": "dist/cli.js",
+    "bkash-mcp": "dist/cli.js",
+    "bkash-simulator": "dist/simulator-cli.js"
   },
   "files": [
     "dist",
@@ -46,6 +48,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "start": "node dist/cli.js",
+    "simulator": "node dist/simulator-cli.js",
+    "demo": "node examples/demo.mjs",
     "prepare": "npm run build",
     "prepublishOnly": "npm test"
   },
