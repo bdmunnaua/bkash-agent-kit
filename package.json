@@ -1,0 +1,61 @@
+{
+  "name": "bkash-agent-kit",
+  "version": "0.1.0",
+  "description": "Make AI coding agents integrate bKash payments correctly: an agent skill, an MCP server for the bKash Tokenized Checkout V2 sandbox, and a typed TypeScript client.",
+  "type": "module",
+  "license": "MIT",
+  "author": "bdmunnaua",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bdmunnaua/bkash-agent-kit.git"
+  },
+  "homepage": "https://github.com/bdmunnaua/bkash-agent-kit#readme",
+  "bugs": "https://github.com/bdmunnaua/bkash-agent-kit/issues",
+  "keywords": [
+    "bkash",
+    "bangladesh",
+    "payment-gateway",
+    "mcp",
+    "model-context-protocol",
+    "agent-skills",
+    "claude-code",
+    "tokenized-checkout"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "bkash-mcp": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "start": "node dist/cli.js",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
